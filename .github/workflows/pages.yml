@@ -1,28 +1,27 @@
-name: Deploy Pages
+name: Build CPU4096 site artifact
 on:
   push:
-    branches: [main]
+    branches: ["main", "fix/static-site-artifact-fallback-20261214"]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - name: Prepare static site
+        run: |
+          mkdir -p _site/docs _site/web
+          cp -R docs/. _site/docs/
+          cp -R web/. _site/web/
+          touch _site/.nojekyll
+          (cd _site && zip -qr ../cpu4096-site.zip .)
+      - name: Upload static site bundle
+        uses: actions/upload-artifact@v4
         with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./docs
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          name: cpu4096-static-site
+          path: cpu4096-site.zip
+          if-no-files-found: error
+          retention-days: 30
