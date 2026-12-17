@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "project": "CPU4096",
+  "edition": "cross-language-wide-register-library",
+  "status": "scaffold-only",
+  "artifacts": [
+    {
+      "name": "native-library",
+      "formats": [
+        "static-library",
+        "shared-library",
+        "headers"
+      ],
+      "gate": "C++ unit, ABI and conformance tests"
+    },
+    {
+      "name": "language-packages",
+      "formats": [
+        "npm",
+        "jar",
+        "wheel",
+        "nuget",
+        "apple-framework"
+      ],
+      "gate": "cross-language vector parity and reproducible package metadata"
+    }
+  ],
+  "features": [
+    [
+      "register-core",
+      "fixed-width words and wraparound arithmetic",
+      "canonical deterministic semantics required"
+    ],
+    [
+      "bitwise-and-shifts",
+      "AND/OR/XOR/NOT, shifts and rotations",
+      "boundary-width tests across 64/4096/8192 bits"
+    ],
+    [
+      "multiplication",
+      "wide multiplication and overflow behavior",
+      "cross-language vectors"
+    ],
+    [
+      "crypto-vectors",
+      "SHA/Keccak public test vectors",
+      "public/synthetic vectors only"
+    ],
+    [
+      "ai-workloads",
+      "CNN/GRU/RNN and offline-RL workload metadata",
+      "separate algorithm correctness from performance claims"
+    ],
+    [
+      "concurrency",
+      "register snapshots and concurrency experiments",
+      "race, determinism and stress tests"
+    ],
+    [
+      "chimera-128d-p2p",
+      "authenticated state snapshots/deltas",
+      "opt-in, hash/sequence validation; no remote execution"
+    ],
+    [
+      "bindings",
+      "C++, Java, Node, Python, .NET and Apple",
+      "shared JSONL golden vectors"
+    ]
+  ],
+  "acceptance": [
+    "Golden vector suite identical across all maintained language ports",
+    "Property tests for width and overflow boundaries",
+    "Benchmarks record host/compiler/build flags",
+    "Package metadata and licenses complete"
+  ],
+  "security": [
+    "No private-key enumeration or credential discovery",
+    "No unauthenticated remote execution"
+  ]
+}
